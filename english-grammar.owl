@@ -1,0 +1,792 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/grammarits/ontologies/2024/english-grammar"
+         xmlns="http://www.semanticweb.org/grammarits/ontologies/2024/english-grammar#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/grammarits/ontologies/2024/english-grammar">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">English Grammar Intelligent Tutoring System Ontology</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Grammar ITS Ontology</rdfs:label>
+  <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.0</owl:versionInfo>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#hasComponent">
+  <rdfs:domain rdf:resource="#SentenceType"/>
+  <rdfs:range rdf:resource="#SentenceComponent"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Relates a sentence type to its components</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">has component</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasDifficulty">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#DifficultyLevel"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assigns a difficulty level to an exercise</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">has difficulty</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasHint">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Hint"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Links an exercise to its progressive hints</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">has hint</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasPrerequisite">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Exercise"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indicates that one exercise requires completion of another</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">has prerequisite</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresKnowledge">
+  <rdfs:domain rdf:resource="#GrammarConcept"/>
+  <rdfs:range rdf:resource="#GrammarConcept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indicates that understanding one concept requires knowledge of another</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">requires knowledge</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#testsKnowledge">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#GrammarConcept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Links an exercise to the grammar concept it tests</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">tests knowledge</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#correctAnswer">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The correct answer for an exercise</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">correct answer</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#exerciseExplanation">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Explanation of the correct answer</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exercise explanation</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#exerciseQuestion">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The question text for an exercise</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exercise question</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasDefinition">
+  <rdfs:domain rdf:resource="#GrammarConcept"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Definition of a grammar concept</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">has definition</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasExample">
+  <rdfs:domain rdf:resource="#GrammarConcept"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Example demonstrating the grammar concept</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">has example</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasPoints">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Point value for completing the exercise</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">has points</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasRule">
+  <rdfs:domain rdf:resource="#GrammarConcept"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Grammar rule associated with the concept</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">has rule</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintText">
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The text content of the hint</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hint text</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintLevel">
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The difficulty level of this hint (1 = easiest, 3 = hardest)</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hint level</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintOrder">
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The order in which this hint should be shown</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hint order</rdfs:label>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#SentenceType">
+  <rdfs:subClassOf rdf:resource="#GrammarConcept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A classification of sentences by structure</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sentence Type</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#SentenceComponent">
+  <rdfs:subClassOf rdf:resource="#GrammarConcept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A fundamental component of sentence structure</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sentence Component</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Exercise">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasDifficulty"/>
+      <owl:onClass rdf:resource="#DifficultyLevel"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#correctAnswer"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#exerciseQuestion"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasPoints"/>
+      <owl:someValuesFrom>
+        <rdfs:Datatype>
+          <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+          <owl:withRestrictions>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</xsd:minInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</xsd:maxInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </owl:withRestrictions>
+        </rdfs:Datatype>
+      </owl:someValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A practice exercise for testing grammar knowledge</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exercise</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#DifficultyLevel">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Difficulty level classification for exercises</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Difficulty Level</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Hint">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A progressive hint to help students solve exercises</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#GrammarConcept">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A fundamental grammar concept to be learned</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Grammar Concept</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#PartOfSpeech">
+  <rdfs:subClassOf rdf:resource="#GrammarConcept"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A category of words with similar grammatical properties</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Part of Speech</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Noun">
+  <rdfs:subClassOf rdf:resource="#PartOfSpeech"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A word that represents a person, place, thing, or idea</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Noun</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Verb">
+  <rdfs:subClassOf rdf:resource="#PartOfSpeech"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A word that expresses an action, occurrence, or state of being</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verb</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Adjective">
+  <rdfs:subClassOf rdf:resource="#PartOfSpeech"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A word that describes or modifies a noun</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adjective</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Adverb">
+  <rdfs:subClassOf rdf:resource="#PartOfSpeech"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A word that modifies a verb, adjective, or other adverb</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adverb</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Pronoun">
+  <rdfs:subClassOf rdf:resource="#PartOfSpeech"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A word that takes the place of a noun</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pronoun</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Preposition">
+  <rdfs:subClassOf rdf:resource="#PartOfSpeech"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A word that shows the relationship between a noun and other words</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Preposition</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Conjunction">
+  <rdfs:subClassOf rdf:resource="#PartOfSpeech"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A word used to connect clauses or sentences</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Conjunction</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Subject">
+  <rdfs:subClassOf rdf:resource="#SentenceComponent"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The person or thing performing the action in a sentence</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Subject</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Predicate">
+  <rdfs:subClassOf rdf:resource="#SentenceComponent"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The part of a sentence that tells what the subject does or is</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Predicate</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Object">
+  <rdfs:subClassOf rdf:resource="#SentenceComponent"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The receiver of the action in a sentence</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Object</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#SimpleSentence">
+  <rdfs:subClassOf rdf:resource="#SentenceType"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasComponent"/>
+      <owl:onClass rdf:resource="#Subject"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasComponent"/>
+      <owl:onClass rdf:resource="#Predicate"/>
+      <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A sentence with one independent clause containing a subject and predicate</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Simple Sentence</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#CompoundSentence">
+  <rdfs:subClassOf rdf:resource="#SentenceType"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A sentence with two or more independent clauses</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Compound Sentence</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ComplexSentence">
+  <rdfs:subClassOf rdf:resource="#SentenceType"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A sentence with one independent clause and at least one dependent clause</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Complex Sentence</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#IdentificationExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exercise requiring student to identify grammar elements</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Identification Exercise</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ConstructionExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exercise requiring student to construct a sentence</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Construction Exercise</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#CorrectionExercise">
+  <rdfs:subClassOf rdf:resource="#Exercise"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exercise requiring student to correct grammar errors</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Correction Exercise</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Beginner">
+  <rdfs:subClassOf rdf:resource="#DifficultyLevel"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Beginner difficulty level</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Beginner</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Intermediate">
+  <rdfs:subClassOf rdf:resource="#DifficultyLevel"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intermediate difficulty level</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intermediate</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Advanced">
+  <rdfs:subClassOf rdf:resource="#DifficultyLevel"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Advanced difficulty level</rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Advanced</rdfs:label>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#beginner_level">
+  <rdf:type rdf:resource="#Beginner"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Beginner Level</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#intermediate_level">
+  <rdf:type rdf:resource="#Intermediate"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intermediate Level</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#advanced_level">
+  <rdf:type rdf:resource="#Advanced"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Advanced Level</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#noun_concept">
+  <rdf:type rdf:resource="#Noun"/>
+  <hasDefinition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A word that represents a person, place, thing, or idea</hasDefinition>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cat</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">London</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">happiness</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">teacher</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">book</hasExample>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nouns can be singular or plural</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Proper nouns are capitalized</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nouns can function as subjects or objects</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Common nouns are not capitalized unless starting a sentence</hasRule>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Noun Concept</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#verb_concept">
+  <rdf:type rdf:resource="#Verb"/>
+  <hasDefinition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A word that expresses an action, occurrence, or state of being</hasDefinition>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">run</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">is</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">think</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">become</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">write</hasExample>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verbs must agree with their subjects in number</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verbs change form based on tense</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Every complete sentence needs a verb</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Action verbs show what the subject does</hasRule>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Verb Concept</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#adjective_concept">
+  <rdf:type rdf:resource="#Adjective"/>
+  <hasDefinition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A word that describes or modifies a noun</hasDefinition>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">beautiful</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">quick</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">tall</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">happy</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">red</hasExample>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adjectives usually come before the noun they modify</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adjectives can also come after linking verbs</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adjectives answer what kind, which one, or how many</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiple adjectives follow a specific order</hasRule>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adjective Concept</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#subject_concept">
+  <rdf:type rdf:resource="#Subject"/>
+  <hasDefinition rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The person or thing performing the action in a sentence</hasDefinition>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The cat sleeps</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">She runs</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dogs bark</hasExample>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Subject usually comes before the verb</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Subject determines verb conjugation</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Every sentence must have a subject</hasRule>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The subject answers who or what before the verb</hasRule>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Subject Concept</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint1_ex1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nouns are naming words - they name people, places, or things</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 1 for Exercise 1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint2_ex1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Look for words that answer 'what' in the sentence</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 2 for Exercise 1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint3_ex1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">There are two concrete objects mentioned in this sentence</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 3 for Exercise 1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint1_ex2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The subject is the person or thing doing the action</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 1 for Exercise 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint2_ex2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ask yourself: Who is running?</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 2 for Exercise 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint3_ex2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It is a pronoun at the beginning of the sentence</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 3 for Exercise 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint1_ex3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Start with a capital letter and end with a period</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 1 for Exercise 3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint2_ex3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The subject should come first, then the verb</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 2 for Exercise 3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint3_ex3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">You may need to add an article like 'the' or 'a'</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 3 for Exercise 3</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint1_ex4">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Check capitalization at the beginning</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 1 for Exercise 4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint2_ex4">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The verb tense should match 'yesterday' (past tense)</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 2 for Exercise 4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint3_ex4">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Don't forget the period at the end</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 3 for Exercise 4</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint1_ex5">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adjectives describe nouns - they tell us what something is like</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 1 for Exercise 5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint2_ex5">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Look for words that describe 'girl' and 'dress'</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 2 for Exercise 5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint3_ex5">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">There are three descriptive words in total</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 3 for Exercise 5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint1_ex6">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Structure: Subject + Verb + Object</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 1 for Exercise 6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint2_ex6">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Consider adding articles (a, an, the)</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 2 for Exercise 6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hint3_ex6">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Remember capitalization and punctuation</hintText>
+  <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintLevel>
+  <hintOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hintOrder>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hint 3 for Exercise 6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#exercise_1">
+  <rdf:type rdf:resource="#IdentificationExercise"/>
+  <hasDifficulty rdf:resource="#beginner_level"/>
+  <testsKnowledge rdf:resource="#noun_concept"/>
+  <hasHint rdf:resource="#hint1_ex1"/>
+  <hasHint rdf:resource="#hint2_ex1"/>
+  <hasHint rdf:resource="#hint3_ex1"/>
+  <exerciseQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Identify all the nouns in this sentence: The cat sleeps on the soft mat.</exerciseQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cat, mat</correctAnswer>
+  <exerciseExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'Cat' and 'mat' are nouns because they name things. 'The' is an article, 'sleeps' is a verb, 'on' is a preposition, and 'soft' is an adjective.</exerciseExplanation>
+  <hasPoints rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</hasPoints>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exercise 1: Noun Identification</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#exercise_2">
+  <rdf:type rdf:resource="#IdentificationExercise"/>
+  <hasDifficulty rdf:resource="#beginner_level"/>
+  <testsKnowledge rdf:resource="#subject_concept"/>
+  <hasHint rdf:resource="#hint1_ex2"/>
+  <hasHint rdf:resource="#hint2_ex2"/>
+  <hasHint rdf:resource="#hint3_ex2"/>
+  <exerciseQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is the subject in this sentence: She runs quickly through the park.</exerciseQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">She</correctAnswer>
+  <exerciseExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'She' is the subject because it is the person performing the action (runs). The subject tells us who or what the sentence is about.</exerciseExplanation>
+  <hasPoints rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</hasPoints>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exercise 2: Subject Identification</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#exercise_3">
+  <rdf:type rdf:resource="#ConstructionExercise"/>
+  <hasDifficulty rdf:resource="#intermediate_level"/>
+  <testsKnowledge rdf:resource="#verb_concept"/>
+  <hasHint rdf:resource="#hint1_ex3"/>
+  <hasHint rdf:resource="#hint2_ex3"/>
+  <hasHint rdf:resource="#hint3_ex3"/>
+  <exerciseQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Construct a simple sentence using these words: dog, barks, loudly</exerciseQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The dog barks loudly.</correctAnswer>
+  <exerciseExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A simple sentence needs a subject (dog), a verb (barks), and proper capitalization and punctuation. 'Loudly' is an adverb describing how the dog barks.</exerciseExplanation>
+  <hasPoints rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</hasPoints>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exercise 3: Sentence Construction</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#exercise_4">
+  <rdf:type rdf:resource="#CorrectionExercise"/>
+  <hasDifficulty rdf:resource="#intermediate_level"/>
+  <testsKnowledge rdf:resource="#verb_concept"/>
+  <hasHint rdf:resource="#hint1_ex4"/>
+  <hasHint rdf:resource="#hint2_ex4"/>
+  <hasHint rdf:resource="#hint3_ex4"/>
+  <exerciseQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Correct this sentence: the teacher explain the lesson yesterday</exerciseQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The teacher explained the lesson yesterday.</correctAnswer>
+  <exerciseExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Corrections needed: (1) Capitalize 'The' at the start, (2) Change 'explain' to past tense 'explained' to match 'yesterday', (3) Add a period at the end.</exerciseExplanation>
+  <hasPoints rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</hasPoints>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exercise 4: Grammar Correction</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#exercise_5">
+  <rdf:type rdf:resource="#IdentificationExercise"/>
+  <hasDifficulty rdf:resource="#intermediate_level"/>
+  <testsKnowledge rdf:resource="#adjective_concept"/>
+  <hasHint rdf:resource="#hint1_ex5"/>
+  <hasHint rdf:resource="#hint2_ex5"/>
+  <hasHint rdf:resource="#hint3_ex5"/>
+  <exerciseQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Identify all the adjectives in: The beautiful, tall girl wore a red dress.</exerciseQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">beautiful, tall, red</correctAnswer>
+  <exerciseExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">'Beautiful' and 'tall' describe the girl, while 'red' describes the dress. All three words tell us more about the nouns they modify.</exerciseExplanation>
+  <hasPoints rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</hasPoints>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exercise 5: Adjective Identification</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#exercise_6">
+  <rdf:type rdf:resource="#ConstructionExercise"/>
+  <hasDifficulty rdf:resource="#advanced_level"/>
+  <testsKnowledge rdf:resource="#subject_concept"/>
+  <hasHint rdf:resource="#hint1_ex6"/>
+  <hasHint rdf:resource="#hint2_ex6"/>
+  <hasHint rdf:resource="#hint3_ex6"/>
+  <exerciseQuestion rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Create a sentence with a subject, verb, and object using these words: student, reads, book</exerciseQuestion>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The student reads the book.</correctAnswer>
+  <exerciseExplanation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Subject: 'student' (who), Verb: 'reads' (action), Object: 'book' (what). Articles 'the' make the sentence more natural.</exerciseExplanation>
+  <hasPoints rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</hasPoints>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exercise 6: Advanced Construction</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#adverb_concept">
+  <rdf:type rdf:resource="#Adverb"/>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adverbs often end in -ly (quickly, carefully, beautifully) but not always (very, well, fast, here, now). They modify verbs (run quickly), adjectives (very tall), or other adverbs (extremely carefully).</hasRule>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">extremely</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">quickly</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">here</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">thoroughly</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">yesterday</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">never</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">effectively</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">very</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">always</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">well</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">carefully</hasExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pronoun_concept">
+  <rdf:type rdf:resource="#Pronoun"/>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pronouns must agree with their antecedents in number (singular/plural) and gender. Common types: personal (I, you, he, she, it, we, they), possessive (mine, yours, his, hers, theirs), reflexive (myself, yourself, themselves), relative (who, which, that), and interrogative (what, whom, whose).</hasRule>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">he</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">I</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">mine</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">yours</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">you</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">it</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">which</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">myself</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">themselves</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">we</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">she</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">who</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">that</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">they</hasExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#preposition_concept">
+  <rdf:type rdf:resource="#Preposition"/>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prepositions are followed by objects (nouns or pronouns). Common prepositions indicate: location (in, on, under, beside), time (before, after, during), direction (to, from, toward), or other relationships (with, without, about, for).</hasRule>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">with</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">under</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">during</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">after</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">in</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">to</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">from</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">before</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">on</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">for</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">about</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">between</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">beside</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">without</hasExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#conjunction_concept">
+  <rdf:type rdf:resource="#Conjunction"/>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Coordinating conjunctions (FANBOYS: for, and, nor, but, or, yet, so) join elements of equal rank. Subordinating conjunctions (because, although, while, since, if, unless) introduce dependent clauses. Correlative conjunctions work in pairs (either/or, neither/nor, both/and).</hasRule>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">unless</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">yet</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">and</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">so</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">if</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">or</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">for</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">while</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">since</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">because</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">but</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nor</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">although</hasExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#predicate_concept">
+  <rdf:type rdf:resource="#Predicate"/>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Every complete sentence must have a predicate. The predicate provides the assertion made about the subject. Simple predicates contain only the verb; complete predicates include the verb and all its modifiers, objects, and complements.</hasRule>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">writes carefully</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">seems happy</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">provides feedback</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">is learning</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">studies grammar</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">became a teacher</hasExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#object_concept">
+  <rdf:type rdf:resource="#Object"/>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Direct objects directly receive the action of the verb. Indirect objects (to/for whom) come before direct objects. Not all sentences have objects—only those with transitive verbs. Example: She gave (verb) students (indirect object) feedback (direct object).</hasRule>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">assignment</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">knowledge</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">the book</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">students</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">exercises</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">feedback</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">grammar</hasExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#simple_sentence_concept">
+  <rdf:type rdf:resource="#SimpleSentence"/>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A simple sentence must have at least one subject and one verb. It expresses a complete thought. Examples of patterns: Subject + Verb (Dogs bark.), Subject + Verb + Object (Students study grammar.), Subject + Verb + Complement (She is happy.).</hasRule>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Students learn.</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">She studies diligently.</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Grammar is important.</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dogs bark.</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The teacher explains grammar.</hasExample>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#compound_sentence_concept">
+  <rdf:type rdf:resource="#CompoundSentence"/>
+  <hasRule rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Each clause in a compound sentence could stand alone as a complete sentence. Clauses are joined by: coordinating conjunction with comma (Students practice, and teachers help.), semicolon (Grammar is challenging; practice improves skills.), or semicolon with conjunctive adverb (She studied hard; therefore, she succeeded.).</hasRule>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Grammar is challenging, but practice helps.</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It rained all day, yet we enjoyed ourselves.</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Students practice, and teachers help.</hasExample>
+  <hasExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">She studied hard; she succeeded.</hasExample>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#IdentificationExercise"/>
+    <rdf:Description rdf:about="#ConstructionExercise"/>
+    <rdf:Description rdf:about="#CorrectionExercise"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Beginner"/>
+    <rdf:Description rdf:about="#Intermediate"/>
+    <rdf:Description rdf:about="#Advanced"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Subject"/>
+    <rdf:Description rdf:about="#Predicate"/>
+    <rdf:Description rdf:about="#Object"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Noun"/>
+    <rdf:Description rdf:about="#Verb"/>
+    <rdf:Description rdf:about="#Adjective"/>
+    <rdf:Description rdf:about="#Adverb"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
